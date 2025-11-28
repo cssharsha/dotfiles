@@ -1,0 +1,117 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
+
+// ### Multi-Monitor Configuration ### //
+[
+{
+"include": [
+  "$HOME/.config/waybar/Modules",
+  "$HOME/.config/waybar/ModulesWorkspaces",
+  "$HOME/.config/waybar/ModulesCustom",
+  "$HOME/.config/waybar/ModulesGroups",
+  "$HOME/.config/waybar/UserModules",
+  ],
+"layer": "top",
+//"mode": "dock",
+"exclusive": true,
+"passthrough": false,
+"position": "bottom",
+"spacing": 3,
+"fixed-center": true,
+"ipc": true,
+"margin-bottom": 3,
+"margin-left": 8,
+"margin-right": 8,
+"output": "DP-1",
+
+"modules-left": [
+	"custom/separator#blank",
+	"custom/cava_mviz",
+	"custom/separator#blank",
+	"custom/playerctl",
+	"custom/separator#blank_2",
+	"hyprland/workspaces#rw",
+	],
+
+"modules-center": [
+	"group/app_drawer",
+	"custom/separator#blank",
+	"custom/separator#dot-line",
+	"hyprland/window",
+	"clock",
+	"custom/separator#dot-line",
+	"custom/weather",
+	"custom/separator#dot-line",
+	"custom/recording",
+	"idle_inhibitor",
+	"custom/hint",
+	],
+
+"modules-right": [
+	"tray",
+	"network#speed",
+	"custom/separator#dot-line",
+	"group/mobo_drawer",
+	"custom/separator#line",  
+	"group/audio",
+	"custom/separator#dot-line",
+	"group/notify", 
+	"group/status",
+	],
+},
+{
+"include": [
+  "$HOME/.config/waybar/Modules",
+  "$HOME/.config/waybar/ModulesWorkspaces",
+  "$HOME/.config/waybar/ModulesCustom",
+  "$HOME/.config/waybar/ModulesGroups",
+  "$HOME/.config/waybar/UserModules",
+  ],
+"layer": "top",
+//"mode": "dock",
+"exclusive": true,
+"passthrough": false,
+"position": "bottom",
+"spacing": 3,
+"fixed-center": true,
+"ipc": true,
+"margin-bottom": 3,
+"margin-left": 8,
+"margin-right": 8,
+"output": "HDMI-A-1",
+
+"modules-left": [
+	"custom/separator#blank",
+	"custom/cava_mviz",
+	"custom/separator#blank",
+	"custom/playerctl",
+	"custom/separator#blank_2",
+	"hyprland/workspaces#rw",
+	],
+
+"modules-center": [
+	"group/app_drawer",
+	"custom/separator#blank",
+	"custom/separator#dot-line",
+	"hyprland/window",
+	"clock",
+	"custom/separator#dot-line",
+	"custom/weather",
+	"custom/separator#dot-line",
+	"custom/recording",
+	"idle_inhibitor",
+	"custom/hint",
+	],
+
+"modules-right": [
+	"tray",
+	"network#speed",
+	"custom/separator#dot-line",
+	"group/mobo_drawer",
+	"custom/separator#line",  
+	"group/audio",
+	"custom/separator#dot-line",
+	"group/notify", 
+	"group/status",
+	],
+}
+]
