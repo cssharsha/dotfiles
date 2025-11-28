@@ -7,6 +7,7 @@ if tmux list-sessions -F '#{session_name}:#{session_attached}' | grep -q "^${WIN
     tmux detach-client -s "$WINDOWNAME"
 else
     tmux display-popup -w 80% -h 80% -T "$TITLE" -E "tmux new-session -Ad -s \"$WINDOWNAME\" \; \
+        source-file ~/.config/tmux/tmux.conf \; \
         set-option -t \"$WINDOWNAME\" status-left '#(bash /home/sree/dotfiles/tmux/scripts/popup_left.sh $WINDOWNAME)' \; \
         set-option -t \"$WINDOWNAME\" status-right '#(/home/sree/dotfiles/tmux/scripts/popup_segment.sh $WINDOWNAME)' \; \
         set-option -t \"$WINDOWNAME\" status-left-length 40 \; \
