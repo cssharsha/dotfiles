@@ -18,7 +18,9 @@ while pgrep -f "polybar --reload" >/dev/null; do
 done
 echo "All Polybar instances terminated." | tee -a "${LAUNCH_LOG}"
 
-PRIMARY_MONITOR="DP-0" # Your primary monitor
+PRIMARY_MONITOR=$(xrandr --query | awk '/ connected primary/ {print $1; exit}')
+[ -z "$PRIMARY_MONITOR" ] && PRIMARY_MONITOR=$(xrandr --query | awk '/ connected/ {print $1; exit}')
+echo "Primary monitor detected as: ${PRIMARY_MONITOR}" | tee -a "${LAUNCH_LOG}"
 
 if type "xrandr" >/dev/null 2>&1; then
   MONITOR_LIST=$(xrandr --query | grep " connected" | cut -d" " -f1)
