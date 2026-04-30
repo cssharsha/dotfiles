@@ -2,7 +2,7 @@
 
 # --- Configuration ---
 # The image to use as the lock screen icon
-ICON="/extras/Pictures/logos/sreesmere-logo-circle.png"
+ICON="${LOCK_ICON:-$HOME/Pictures/lock-icon.png}"
 # The vertical position for the time and date, as a percentage from the top (0-100)
 TIME_Y_PERCENT=80
 DATE_Y_PERCENT=85
@@ -31,11 +31,15 @@ TMP_IMG=$(mktemp /tmp/sreelock.XXXXXX.png)
 # A trap to ensure the temporary file is deleted when the script exits
 trap 'rm -f "$TMP_IMG"' EXIT
 
-# Process the image with ImageMagick
-magick "$ICON" -resize 50% "$TMP_IMG"
+# Process the image with ImageMagick if the icon exists; otherwise lock without an image.
+if [[ -f "$ICON" ]] && magick "$ICON" -resize 50% "$TMP_IMG" 2>/dev/null; then
+    LOCK_IMG=(-i "$TMP_IMG")
+else
+    LOCK_IMG=()
+fi
 
 # Lock the screen with i3lock, using the dynamically calculated pixel coordinates
-i3lock -i "$ICON" \
+i3lock "${LOCK_IMG[@]}" \
     --color=00000000 \
     -f -k \
     \
