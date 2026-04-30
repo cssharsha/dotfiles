@@ -1,1 +1,11 @@
 tmux/plugins
+
+# Runtime output written through stow leaf-symlinks back into the repo.
+# Wallust regenerates these on every `wallust run` and btop rewrites its
+# config on exit; tracking them produces noisy diffs that vary per
+# wallpaper/machine. Source of truth for the wallust ones is the
+# templates in wallust/wallust/templates/.
+btop/btop/btop.conf
+cava/cava/config
+kitty/kitty/kitty-themes/01-Wallust.conf
+rofi/rofi/wallust/colors-rofi.rasi
