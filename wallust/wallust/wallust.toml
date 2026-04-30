@@ -33,6 +33,11 @@ palette = "dark16"
 #  100        Colors are exact opposite
 threshold = 11
 
+# Enforce W3C-style readable contrast against the background, so colors
+# like color8 (used by zsh-autosuggestions / fish autosuggest) stay legible
+# regardless of wallpaper.
+check_contrast = true
+
 [templates]
 cava.template = 'colors-cava'
 cava.target = '~/.config/cava/config'
@@ -48,6 +53,9 @@ waybar.target = '~/.config/waybar/wallust/colors-waybar.css'
 
 kitty.template = 'colors-kitty.conf'
 kitty.target = '~/.config/kitty/kitty-themes/01-Wallust.conf'
+
+ghostty.template = 'colors-ghostty.conf'
+ghostty.target = '~/.config/ghostty/wallust-colors.conf'
 
 quickshell.template = 'qml_color.json'
 quickshell.target = '~/.config/quickshell/qml_color.json'
