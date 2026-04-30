@@ -31,6 +31,9 @@ exec --no-startup-id nm-applet
 
 exec --no-startup-id lxpolkit
 
+# Bluetooth tray applet
+exec --no-startup-id blueman-applet
+
 # Custom screen layout — generate with `arandr` (Layout > Save As) for your displays.
 exec_always --no-startup-id sh -c '[ -x ~/.screenlayout/home.sh ] && ~/.screenlayout/home.sh'
 
@@ -230,6 +233,9 @@ bindsym $mod+Shift+w exec --no-startup-id ~/.config/i3/wallpaper_picker.sh
 
 # Toggle floating application window
 bindsym $mod+c exec --no-startup-id ~/.config/i3/toggle_floating_app.sh
+
+# Bluetooth manager
+bindsym $mod+b exec --no-startup-id blueman-manager
 
 #-------------------------------------------------------------------------------
 # Appearance: Gaps and Borders (Catppuccin Mocha theme)

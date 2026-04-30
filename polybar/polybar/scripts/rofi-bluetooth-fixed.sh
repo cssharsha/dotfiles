@@ -194,10 +194,21 @@ print_status() {
                 
                 # Quick check if connected
                 if bluetoothctl info "$mac" 2>/dev/null | grep -q "Connected: yes"; then
-                    if [ $connected_count -gt 0 ]; then
-                        connected_names="$connected_names, $name"
+                    # Battery percentage via BlueZ Battery1 D-Bus iface (needs Experimental=true).
+                    obj="/org/bluez/hci0/dev_${mac//:/_}"
+                    pct=$(dbus-send --system --print-reply --dest=org.bluez "$obj" \
+                          org.freedesktop.DBus.Properties.Get \
+                          string:org.bluez.Battery1 string:Percentage 2>/dev/null \
+                          | awk '/variant/ {print $3}')
+                    if [ -n "$pct" ]; then
+                        label="$name $pct%"
                     else
-                        connected_names=" $name"
+                        label="$name"
+                    fi
+                    if [ $connected_count -gt 0 ]; then
+                        connected_names="$connected_names, $label"
+                    else
+                        connected_names=" $label"
                     fi
                     ((connected_count++))
                 fi
@@ -205,12 +216,12 @@ print_status() {
         done < <(bluetoothctl devices 2>/dev/null)
         
         if [ $connected_count -gt 0 ]; then
-            printf "󰂯%s\n" "$connected_names"
+            printf "%s\n" "$connected_names"
         else
-            printf "󰂯\n"
+            printf "\n"
         fi
     else
-        echo "󰂲"
+        echo ""
     fi
 }
 
