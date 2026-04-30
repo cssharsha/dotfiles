@@ -30,13 +30,8 @@ change_color() {
     sed -i -e "s/color14 = #.*/color14 = $CC14/g" $PFILE
 }
 
-if [[ -x "`which wal`" ]]; then
-    if [[ -e "$WFILE" ]]; then
-        . "$WFILE"
-    else
-        echo 'Color file does not exist. Exiting'
-        exit 1
-    fi
+if [[ -e "$WFILE" ]]; then
+    . "$WFILE"
 
     BG=`printf "%s\n" "$background"`
     FG=`printf "%s\n" "$foreground"`
@@ -58,5 +53,6 @@ if [[ -x "`which wal`" ]]; then
 
     change_color
 else
-    echo "! 'pywal' is not installed"
+    echo "Color file $WFILE does not exist. Run setwall.sh first."
+    exit 1
 fi

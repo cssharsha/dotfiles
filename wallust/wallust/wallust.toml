@@ -52,6 +52,13 @@ kitty.target = '~/.config/kitty/kitty-themes/01-Wallust.conf'
 quickshell.template = 'qml_color.json'
 quickshell.target = '~/.config/quickshell/qml_color.json'
 
+# pywal-compatible cache for legacy scripts (setwall.sh, generate_*_wal_colors.sh, betterlockscreen)
+walshell.template = 'colors.sh'
+walshell.target = '~/.cache/wal/colors.sh'
+
+walxres.template = 'colors.Xresources'
+walxres.target = '~/.cache/wal/colors.Xresources'
+
 #swaync.template = 'colors-swaync.css'
 #swaync.target = '~/.config/swaync/wallust/colors-wallust.css'
 
