@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 ICON="${LOCK_ICON:-$HOME/Pictures/lock-icon.png}"
 TMP="/tmp/sreelock.png"
-if [[ -f "$ICON" ]] && magick "$ICON" -resize 50% "$TMP" 2>/dev/null; then
+IM_BIN="$(command -v magick || command -v convert)"
+if [[ -f "$ICON" && -n "$IM_BIN" ]] && "$IM_BIN" "$ICON" -resize 50% "$TMP" 2>/dev/null; then
     LOCK_IMG=(-i "$TMP")
 else
     LOCK_IMG=()

@@ -32,7 +32,8 @@ TMP_IMG=$(mktemp /tmp/sreelock.XXXXXX.png)
 trap 'rm -f "$TMP_IMG"' EXIT
 
 # Process the image with ImageMagick if the icon exists; otherwise lock without an image.
-if [[ -f "$ICON" ]] && magick "$ICON" -resize 50% "$TMP_IMG" 2>/dev/null; then
+IM_BIN="$(command -v magick || command -v convert)"
+if [[ -f "$ICON" && -n "$IM_BIN" ]] && "$IM_BIN" "$ICON" -resize 50% "$TMP_IMG" 2>/dev/null; then
     LOCK_IMG=(-i "$TMP_IMG")
 else
     LOCK_IMG=()
